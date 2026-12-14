@@ -367,8 +367,9 @@ struct common_params_speculative_draft {
 
     int32_t n_ubatch = 0; // physical batch size of the draft context (0 - use the target's n_ubatch)
 
-    ggml_type cache_type_k = GGML_TYPE_F16; // KV cache data type for the K
-    ggml_type cache_type_v = GGML_TYPE_F16; // KV cache data type for the V
+    ggml_type cache_type_k   = GGML_TYPE_F16;   // KV cache data type for the K
+    ggml_type cache_type_v   = GGML_TYPE_F16;   // KV cache data type for the V
+    ggml_type cache_type_idx = GGML_TYPE_COUNT; // KV cache data type for sparse indexer (GGML_TYPE_COUNT = inherit K)
 
     common_cpu_params cpuparams;
     common_cpu_params cpuparams_batch;
@@ -619,8 +620,9 @@ struct common_params {
 
     bool single_turn       = false; // single turn chat conversation
 
-    ggml_type cache_type_k = GGML_TYPE_F16; // KV cache data type for the K
-    ggml_type cache_type_v = GGML_TYPE_F16; // KV cache data type for the V
+    ggml_type cache_type_k   = GGML_TYPE_F16;   // KV cache data type for the K
+    ggml_type cache_type_v   = GGML_TYPE_F16;   // KV cache data type for the V
+    ggml_type cache_type_idx = GGML_TYPE_COUNT; // KV cache data type for sparse indexer (GGML_TYPE_COUNT = inherit K)
 
     size_t moe_cache_size      = 0;     // GPU cache size in bytes for the MoE experts kept in the CPU, split among the GPUs like the layers
     float  moe_cache_cpu_share = 0.0f;  // share of the MoE cache misses computed on the CPU instead of uploaded

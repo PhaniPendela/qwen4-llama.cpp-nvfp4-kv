@@ -244,9 +244,12 @@ llama_kv_cache::llama_kv_cache(
             v_stream.push_back(has_v ? ggml_view_2d(ctx, v, n_embd_v_gqa, kv_size, v->nb[1], s*v->nb[2]) : nullptr);
         }
 
+        ggml_tensor * k_scale = is_indexer ? nullptr : model.layers[il].k_cache_s;
+        ggml_tensor * v_scale = is_indexer ? nullptr : model.layers[il].v_cache_s;
+
         map_layer_ids[il] = layers.size();
 
-        layers.push_back({ il, k, v, model.layers[il].k_cache_s, model.layers[il].v_cache_s, k_stream, v_stream, });
+        layers.push_back({ il, k, v, k_scale, v_scale, k_stream, v_stream, });
     }
 
     if (reuse) {
